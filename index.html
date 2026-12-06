@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ace Lang's 2026 in Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #14181c;
+      --bg-card: #1b2228;
+      --bg-card-elevated: #232c35;
+      --bg-pill: #2c3440;
+      --border-subtle: rgba(153, 170, 187, 0.14);
+      --border-strong: rgba(153, 170, 187, 0.28);
+      --text-primary: #ffffff;
+      --text-secondary: #d8e0e8;
+      --text-muted: #99aabb;
+      --text-dim: #67788a;
+      --lb-green: #00e054;
+      --lb-green-dim: rgba(0, 224, 84, 0.14);
+      --lb-orange: #ff8000;
+      --lb-orange-dim: rgba(255, 128, 0, 0.14);
+      --lb-blue: #40bcf4;
+      --lb-blue-dim: rgba(64, 188, 244, 0.14);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Letterboxd backdrop glow */
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 20% 0%, rgba(0, 224, 84, 0.08), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(64, 188, 244, 0.08), transparent 45%),
+                  linear-gradient(180deg, #1b2228 0%, #14181c 100%);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 25%;
+      opacity: 0.16;
+      filter: blur(2px) saturate(1.1);
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 24, 28, 0.35) 0%, rgba(20, 24, 28, 0.88) 72%, #14181c 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    header.site-header {
+      padding: 44px 0 40px;
+      text-align: center;
+    }
+
+    .lb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(44, 52, 64, 0.72);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lb-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .lb-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .lb-dots .dot-orange { background: var(--lb-orange); }
+    .lb-dots .dot-green { background: var(--lb-green); }
+    .lb-dots .dot-blue { background: var(--lb-blue); }
+
+    .lb-brand-text {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    h1.page-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    /* Hero KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(27, 34, 40, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-value {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value.accent-green { color: var(--lb-green); }
+    .kpi-value.accent-orange { color: var(--lb-orange); }
+    .kpi-value.accent-blue { color: var(--lb-blue); }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    /* Main Content Sections */
+    main {
+      padding: 44px 0 72px;
+    }
+
+    section.review-section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--lb-green);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Card Surface */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* First & Last Watch Cards */
+    .milestone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .milestone-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+    }
+
+    .milestone-card.first::before { background: var(--lb-green); }
+    .milestone-card.last::before { background: var(--lb-orange); }
+
+    .poster-frame {
+      width: 105px;
+      aspect-ratio: 2 / 3;
+      border-radius: var(--radius-sm);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .poster-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .poster-frame img.loaded {
+      opacity: 1;
+    }
+
+    .milestone-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .milestone-card.first .milestone-badge {
+      background: var(--lb-green-dim);
+      color: var(--lb-green);
+    }
+
+    .milestone-card.last .milestone-badge {
+      background: var(--lb-orange-dim);
+      color: var(--lb-orange);
+    }
+
+    .milestone-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--text-primary);
+      line-height: 1.18;
+      margin-bottom: 4px;
+    }
+
+    .milestone-year {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .milestone-date {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 6px 0 8px;
+    }
+
+    .star-rating {
+      color: var(--lb-green);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .star-rating.unrated {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Top 4 Posters Grid */
+    .top4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .movie-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--lb-green);
+    }
+
+    .movie-poster-lg {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #242d36, #181e24);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .movie-poster-lg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .movie-poster-lg img.loaded {
+      opacity: 1;
+    }
+
+    .rank-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(20, 24, 28, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .movie-info {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .movie-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .movie-dir {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .movie-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    .tie-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(44, 52, 64, 0.45);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tie-note strong {
+      color: var(--text-secondary);
+    }
+
+    /* People Cards (Directors & Actors) */
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .person-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .person-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lb-blue);
+    }
+
+    .avatar-frame {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: var(--bg-pill);
+      border: 2px solid var(--border-strong);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+    }
+
+    .avatar-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .avatar-frame img.loaded {
+      opacity: 1;
+    }
+
+    .person-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .person-count {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--lb-blue-dim);
+      color: var(--lb-blue);
+      margin-bottom: 8px;
+    }
+
+    .person-films {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Rating Distribution Histogram */
+    .histogram {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 185px;
+      padding: 26px 4px 0;
+    }
+
+    .hist-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      group: true;
+    }
+
+    .hist-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      min-height: 16px;
+    }
+
+    .hist-bar-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hist-bar {
+      width: 100%;
+      background: #2c3440;
+      border-radius: 4px 4px 2px 2px;
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      min-height: 4px;
+    }
+
+    .hist-bar.active {
+      background: linear-gradient(180deg, var(--lb-green) 0%, #00b343 100%);
+    }
+
+    .hist-bar.peak {
+      background: linear-gradient(180deg, #4aff8f 0%, var(--lb-green) 100%);
+      box-shadow: 0 0 18px rgba(0, 224, 84, 0.28);
+    }
+
+    .hist-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      white-space: nowrap;
+    }
+
+    .rating-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Bars (Genres & Eras) */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 44px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .bar-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--bg-pill);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lb-blue) 0%, var(--lb-green) 100%);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.orange {
+      background: linear-gradient(90deg, var(--lb-orange) 0%, #ffaa33 100%);
+    }
+
+    .bar-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .theme-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Monthly Pace & Weekday Charts */
+    .monthly-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+      height: 185px;
+      align-items: end;
+      padding-top: 24px;
+    }
+
+    .month-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .month-bar {
+      width: 100%;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, var(--lb-blue) 0%, #2486b8 100%);
+      transition: height 0.6s ease;
+    }
+
+    .month-bar.peak {
+      background: linear-gradient(180deg, var(--lb-orange) 0%, #cc6600 100%);
+      box-shadow: 0 0 16px rgba(255, 128, 0, 0.25);
+    }
+
+    .weekday-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      height: 155px;
+      align-items: end;
+      padding-top: 20px;
+    }
+
+    .weekday-bar {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: var(--bg-pill);
+    }
+
+    .weekday-bar.peak {
+      background: linear-gradient(180deg, var(--lb-green) 0%, #00a83f 100%);
+      box-shadow: 0 0 16px rgba(0, 224, 84, 0.24);
+    }
+
+    .highlight-callout {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(44, 52, 64, 0.45);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .highlight-callout strong {
+      color: var(--text-primary);
+    }
+
+    /* Eras Decade Chart */
+    .eras-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 12px;
+      height: 200px;
+      align-items: end;
+      padding-top: 24px;
+    }
+
+    .era-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .era-bar {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, #567 0%, #34414e 100%);
+    }
+
+    .era-bar.notable {
+      background: linear-gradient(180deg, var(--lb-blue) 0%, #247ca6 100%);
+    }
+
+    .era-bar.top-era {
+      background: linear-gradient(180deg, var(--lb-green) 0%, #00a83f 100%);
+      box-shadow: 0 0 18px rgba(0, 224, 84, 0.25);
+    }
+
+    .era-label {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .era-pct {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 42px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    footer .lb-dots {
+      margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .kpi-grid,
+      .top4-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .people-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .eras-grid {
+        grid-template-columns: repeat(5, 1fr);
+        height: auto;
+        row-gap: 24px;
+      }
+      .era-col {
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .milestone-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .poster-frame {
+        width: 90px;
+      }
+      .monthly-chart {
+        gap: 4px;
+      }
+      .hist-label {
+        font-size: 0.6rem;
+      }
+      .bar-row {
+        grid-template-columns: 92px 1fr 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-wrapper">
+    <div id="hero-backdrop" class="hero-backdrop"></div>
+    <div class="container">
+      <header class="site-header">
+        <div class="lb-brand">
+          <span class="lb-dots" aria-hidden="true">
+            <span class="dot-orange"></span>
+            <span class="dot-green"></span>
+            <span class="dot-blue"></span>
+          </span>
+          <span class="lb-brand-text">2026 Year in Review</span>
+        </div>
+
+        <h1 class="page-title">Ace Lang's 2026 in Film</h1>
+        <p class="page-subtitle">
+          Every diary entry, screening, director deep-dive, and late-night obsession logged from January 1 to December 6, 2026.
+        </p>
+
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Films Watched</div>
+            <div class="kpi-value accent-green" id="stat-total-watches">—</div>
+            <div class="kpi-sub" id="stat-unique-rewatches">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cumulative Hours</div>
+            <div class="kpi-value" id="stat-total-hours">—</div>
+            <div class="kpi-sub" id="stat-total-mins">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2026 Releases</div>
+            <div class="kpi-value accent-blue" id="stat-2026-releases">—</div>
+            <div class="kpi-sub" id="stat-2026-watches">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Average Rating</div>
+            <div class="kpi-value accent-orange" id="stat-avg-rating">—</div>
+            <div class="kpi-sub" id="stat-rated-count">—</div>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- First & Last Watch -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Bookends</span>
+          <h2 class="section-title">First &amp; Last Watch of 2026</h2>
+        </div>
+        <span class="section-meta">Jan 1 — Dec 6, 2026</span>
+      </div>
+      <div class="grid-2" id="milestones-grid"></div>
+    </section>
+
+    <!-- Top 4 Highest-Rated 2026 Releases -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Class of 2026</span>
+          <h2 class="section-title">Top 4 Highest-Rated 2026 Releases</h2>
+        </div>
+        <span class="section-meta">Ranked by Ace Lang's ratings</span>
+      </div>
+      <div class="top4-grid" id="top4-2026-grid"></div>
+      <div class="tie-note" id="top4-tie-note"></div>
+    </section>
+
+    <!-- Most Watched Directors & Actors -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Cast &amp; Crew</span>
+          <h2 class="section-title">Most Watched Directors &amp; Actors</h2>
+        </div>
+        <span class="section-meta">Top 4 in 2026 diary</span>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Top 4 Directors</span>
+            <span style="color: var(--lb-blue); font-size: 0.74rem;">Total Watches</span>
+          </div>
+          <div class="people-grid" id="top-directors-grid"></div>
+          <div class="highlight-callout" id="directors-tie-note"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>Top 4 Actors</span>
+            <span style="color: var(--lb-blue); font-size: 0.74rem;">Total Watches</span>
+          </div>
+          <div class="people-grid" id="top-actors-grid"></div>
+          <div class="highlight-callout" id="actors-tie-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Genres/Themes & Rating Distribution -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Taste &amp; Verdict</span>
+          <h2 class="section-title">Genres, Themes &amp; Rating Distribution</h2>
+        </div>
+        <span class="section-meta" id="genre-section-meta">Across all 2026 watches</span>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Most Watched Genres</span>
+            <span style="color: var(--lb-green); font-size: 0.74rem;">Top 8</span>
+          </div>
+          <div class="bar-list" id="genres-bars"></div>
+          <div class="theme-chips" id="theme-chips"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>Rating Distribution</span>
+            <span style="color: var(--lb-green); font-size: 0.74rem;" id="rating-dist-badge">—</span>
+          </div>
+          <div class="histogram" id="rating-histogram"></div>
+          <div class="rating-summary-row" id="rating-summary-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monthly Pace & Most Watched Day -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Viewing Rhythm</span>
+          <h2 class="section-title">Monthly Viewing Pace &amp; Most Watched Day</h2>
+        </div>
+        <span class="section-meta" id="pace-meta">—</span>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Monthly Viewing Pace</span>
+            <span style="color: var(--lb-orange); font-size: 0.74rem;" id="peak-month-badge">—</span>
+          </div>
+          <div class="monthly-chart" id="monthly-chart"></div>
+          <div class="highlight-callout" id="monthly-callout"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>Watches by Day of Week</span>
+            <span style="color: var(--lb-green); font-size: 0.74rem;" id="peak-day-badge">—</span>
+          </div>
+          <div class="weekday-chart" id="weekday-chart"></div>
+          <div class="highlight-callout" id="weekday-callout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eras Watched -->
+    <section class="review-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Through the Decades</span>
+          <h2 class="section-title">Most Watched Eras in 2026</h2>
+        </div>
+        <span class="section-meta" id="eras-meta">—</span>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>Release Decade Breakdown</span>
+          <span style="color: var(--lb-green); font-size: 0.74rem;" id="top-era-badge">—</span>
+        </div>
+        <div class="eras-grid" id="eras-grid"></div>
+        <div class="highlight-callout" id="eras-callout"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="lb-dots" aria-hidden="true">
+        <span class="dot-orange"></span>
+        <span class="dot-green"></span>
+        <span class="dot-blue"></span>
+      </span>
+      <p>Ace Lang's 2026 in Film · Film imagery &amp; portraits powered by TMDB</p>
+    </div>
+  </footer>
+
+  <script>
+    const TMDB_API_KEY = "2bca6af8f1569805f5a6321be77bdc82";
+    const TMDB_IMG = "https://image.tmdb.org/t/p/";
+
+    // Complete 2026 Diary dataset (122 watches) merged with File 2 Ratings where Diary rating was blank
+    // Fields: [watchedDate, title, year, rating(or null), rewatch(bool), runtimeMin, directors[], actors[], genres[]]
+    const DIARY_2026 = [
+      ["2026-01-01", "No Other Choice", 2025, 4.5, false, 139, ["Park Chan-wook"], ["Lee Byung-hun", "Son Ye-jin", "Park Hee-soon", "Lee Sung-min"], ["Crime", "Thriller", "Comedy", "Drama"]],
+      ["2026-01-06", "Lars and the Real Girl", 2007, 4.0, false, 106, ["Craig Gillespie"], ["Ryan Gosling", "Emily Mortimer", "Paul Schneider", "Patricia Clarkson"], ["Comedy", "Drama", "Romance"]],
+      ["2026-01-07", "Petite Maman", 2021, 4.5, false, 72, ["Céline Sciamma"], ["Joséphine Sanz", "Gabrielle Sanz", "Nina Meurisse"], ["Drama", "Fantasy"]],
+      ["2026-01-07", "Wuthering Heights", 1939, 3.5, false, 104, ["William Wyler"], ["Merle Oberon", "Laurence Olivier", "David Niven"], ["Drama", "Romance"]],
+      ["2026-01-10", "Ivan's Childhood", 1962, 4.0, false, 95, ["Andrei Tarkovsky"], ["Nikolai Burlyaev", "Valentin Zubkov", "Yevgeny Zharikov"], ["Drama", "War"]],
+      ["2026-01-13", "Twin Peaks: Fire Walk with Me", 1992, 5.0, false, 135, ["David Lynch"], ["Sheryl Lee", "Ray Wise", "Kyle MacLachlan", "Moira Kelly", "David Bowie"], ["Drama", "Mystery", "Horror"]],
+      ["2026-01-25", "If I Had Legs I'd Kick You", 2025, 3.5, false, 113, ["Mary Bronstein"], ["Rose Byrne", "Conan O'Brien", "Danielle Macdonald", "Christian Slater"], ["Drama", "Comedy", "Thriller"]],
+      ["2026-01-26", "Magnolia", 1999, null, false, 188, ["Paul Thomas Anderson"], ["Tom Cruise", "Julianne Moore", "Philip Seymour Hoffman", "John C. Reilly", "William H. Macy"], ["Drama"]],
+      ["2026-01-27", "Boogie Nights", 1997, 4.5, false, 155, ["Paul Thomas Anderson"], ["Mark Wahlberg", "Julianne Moore", "Burt Reynolds", "John C. Reilly", "Philip Seymour Hoffman"], ["Drama"]],
+      ["2026-01-28", "Sinners", 2025, 4.0, true, 137, ["Ryan Coogler"], ["Michael B. Jordan", "Hailee Steinfeld", "Miles Caton", "Jack O'Connell", "Wunmi Mosaku"], ["Horror", "Action", "Thriller"]],
+      ["2026-01-30", "Chernobyl", 2019, 5.0, false, 330, ["Johan Renck"], ["Jared Harris", "Stellan Skarsgård", "Emily Watson", "Jessie Buckley"], ["Drama", "History"]],
+      ["2026-02-05", "Hamnet", 2025, 4.5, false, 126, ["Chloé Zhao"], ["Jessie Buckley", "Paul Mescal", "Emily Watson", "Joe Alwyn"], ["Drama", "History", "Romance"]],
+      ["2026-02-07", "Ida", 2013, 4.0, false, 82, ["Paweł Pawlikowski"], ["Agata Trzebuchowska", "Agata Kulesza", "Dawid Ogrodnik"], ["Drama"]],
+      ["2026-02-13", "Wuthering Heights", 2026, 2.5, false, 136, ["Emerald Fennell"], ["Margot Robbie", "Jacob Elordi", "Hong Chau", "Shazad Latif"], ["Drama", "Romance"]],
+      ["2026-02-23", "To Die For", 1995, 4.0, false, 106, ["Gus Van Sant"], ["Nicole Kidman", "Matt Dillon", "Joaquin Phoenix", "Casey Affleck"], ["Comedy", "Crime", "Drama"]],
+      ["2026-02-25", "The Hours", 2002, 4.0, false, 114, ["Stephen Daldry"], ["Meryl Streep", "Julianne Moore", "Nicole Kidman", "Ed Harris", "Toni Collette", "John C. Reilly"], ["Drama"]],
+      ["2026-02-27", "Dead Man's Wire", 2025, 3.0, false, 106, ["Gus Van Sant"], ["Bill Skarsgård", "Dacre Montgomery", "Colman Domingo", "Al Pacino"], ["Crime", "Drama", "Thriller"]],
+      ["2026-03-04", "Oh, Hi!", 2025, 3.0, false, 95, ["Sophie Brooks"], ["Molly Gordon", "Logan Lerman", "Geraldine Viswanathan"], ["Comedy", "Romance"]],
+      ["2026-03-07", "Crimson Gold", 2003, 3.5, false, 95, ["Jafar Panahi"], ["Hossain Emadeddin", "Kamyar Sheisi", "Azita Rayeji"], ["Crime", "Drama"]],
+      ["2026-03-07", "Don't Call Me Mama", 2025, 3.0, false, 108, ["Nina Knag"], ["Pia Tjelta", "Kristoffer Joner", "Tarek Zayat"], ["Drama", "Romance"]],
+      ["2026-03-09", "A Separation", 2011, 4.0, false, 123, ["Asghar Farhadi"], ["Peyman Moaadi", "Leila Hatami", "Sareh Bayat", "Shahab Hosseini"], ["Drama"]],
+      ["2026-03-15", "The Voice of Hind Rajab", 2025, 5.0, false, 89, ["Kaouther Ben Hania"], ["Saja Kilani", "Motaz Malhees", "Amer Hlehel"], ["Drama", "Documentary"]],
+      ["2026-03-15", "Good Luck, Have Fun, Don't Die", 2025, 3.0, false, 134, ["Gore Verbinski"], ["Sam Rockwell", "Juno Temple", "Haley Lu Richardson", "Zazie Beetz"], ["Science Fiction", "Comedy", "Action"]],
+      ["2026-03-15", "TÁR", 2022, 4.5, false, 158, ["Todd Field"], ["Cate Blanchett", "Nina Hoss", "Noémie Merlant", "Mark Strong"], ["Drama", "Music"]],
+      ["2026-03-18", "Hamnet", 2025, 4.5, true, 126, ["Chloé Zhao"], ["Jessie Buckley", "Paul Mescal", "Emily Watson", "Joe Alwyn"], ["Drama", "History", "Romance"]],
+      ["2026-03-24", "Dune", 2021, 4.0, true, 155, ["Denis Villeneuve"], ["Timothée Chalamet", "Rebecca Ferguson", "Oscar Isaac", "Josh Brolin", "Stellan Skarsgård", "Zendaya"], ["Science Fiction", "Adventure"]],
+      ["2026-04-02", "Annihilation", 2018, 3.0, false, 115, ["Alex Garland"], ["Natalie Portman", "Jennifer Jason Leigh", "Gina Rodriguez", "Tessa Thompson", "Oscar Isaac"], ["Science Fiction", "Horror"]],
+      ["2026-04-02", "Ready or Not", 2019, 3.0, false, 95, ["Matt Bettinelli-Olpin", "Tyler Gillett"], ["Samara Weaving", "Adam Brody", "Andie MacDowell", "Henry Czerny"], ["Horror", "Comedy", "Thriller"]],
+      ["2026-04-03", "Marty Supreme", 2025, 4.0, false, 150, ["Josh Safdie"], ["Timothée Chalamet", "Gwyneth Paltrow", "Odessa A'zion", "Kevin O'Leary"], ["Drama", "Comedy"]],
+      ["2026-04-05", "I'm Thinking of Ending Things", 2020, 3.5, false, 134, ["Charlie Kaufman"], ["Jessie Buckley", "Jesse Plemons", "Toni Collette", "David Thewlis"], ["Drama", "Thriller", "Mystery"]],
+      ["2026-04-10", "Project Hail Mary", 2026, 4.0, false, 156, ["Phil Lord", "Christopher Miller"], ["Ryan Gosling", "Sandra Hüller", "Lionel Boyce"], ["Science Fiction", "Adventure", "Drama"]],
+      ["2026-04-17", "A Woman Is a Woman", 1961, null, false, 85, ["Jean-Luc Godard"], ["Anna Karina", "Jean-Claude Brialy", "Jean-Paul Belmondo"], ["Comedy", "Drama", "Romance"]],
+      ["2026-04-20", "Ghost in the Cell", 2026, 3.0, false, 106, ["Joko Anwar"], ["Abimana Aryasatya", "Endy Arfian", "Bront Palarae"], ["Horror", "Comedy", "Thriller"]],
+      ["2026-04-22", "Mare of Easttown", 2021, 4.5, false, 405, ["Craig Zobel"], ["Kate Winslet", "Julianne Nicholson", "Jean Smart", "Evan Peters", "Guy Pearce"], ["Crime", "Drama", "Mystery"]],
+      ["2026-04-28", "Forbidden Fruits", 2026, 2.5, false, 103, ["Meredith Alloway"], ["Lili Reinhart", "Lola Tung", "Victoria Pedretti", "Alexandra Shipp"], ["Comedy", "Horror"]],
+      ["2026-05-01", "undertone", 2025, 3.0, false, 94, ["Ian Tuason"], ["Nina Kiri", "Adam DiMarco", "Michèle Duquet"], ["Horror", "Thriller"]],
+      ["2026-05-02", "Little Children", 2006, 4.0, false, 137, ["Todd Field"], ["Kate Winslet", "Patrick Wilson", "Jennifer Connelly", "Jackie Earle Haley"], ["Drama", "Romance"]],
+      ["2026-05-03", "After Hours", 1985, 4.5, false, 97, ["Martin Scorsese"], ["Griffin Dunne", "Rosanna Arquette", "Verna Bloom", "Teri Garr", "Catherine O'Hara"], ["Comedy", "Thriller", "Drama"]],
+      ["2026-05-04", "Cold War", 2018, 3.5, false, 89, ["Paweł Pawlikowski"], ["Joanna Kulig", "Tomasz Kot", "Borys Szyc", "Agata Kulesza"], ["Drama", "Romance", "Music"]],
+      ["2026-05-05", "Modern Whore", 2025, null, false, 80, ["Nicole Bazuin"], ["Andrea Werhun"], ["Documentary"]],
+      ["2026-05-06", "Sick of Myself", 2022, 4.5, false, 97, ["Kristoffer Borgli"], ["Kristine Kujath Thorp", "Eirik Sæther", "Anders Danielsen Lie"], ["Comedy", "Drama"]],
+      ["2026-05-07", "Happening", 2021, 4.5, false, 100, ["Audrey Diwan"], ["Anamaria Vartolomei", "Kacey Mottet Klein", "Luàna Bajrami", "Sandrine Bonnaire"], ["Drama"]],
+      ["2026-05-08", "Men", 2022, 2.5, false, 100, ["Alex Garland"], ["Jessie Buckley", "Rory Kinnear", "Paapa Essiedu"], ["Horror", "Drama", "Mystery"]],
+      ["2026-05-08", "Why Do You Love Me", 2023, 2.0, false, 84, ["Herwin Novianto"], ["Adipati Dolken", "Jefri Nichol", "Onadio Leonardo"], ["Comedy", "Drama"]],
+      ["2026-05-09", "Central Station", 1998, 5.0, false, 110, ["Walter Salles"], ["Fernanda Montenegro", "Vinícius de Oliveira", "Marília Pêra"], ["Drama"]],
+      ["2026-05-14", "Aguirre, the Wrath of God", 1972, 3.5, false, 95, ["Werner Herzog"], ["Klaus Kinski", "Helena Rojo", "Ruy Guerra"], ["Adventure", "Drama", "History"]],
+      ["2026-05-15", "Top Gun: Maverick", 2022, 4.5, false, 130, ["Joseph Kosinski"], ["Tom Cruise", "Miles Teller", "Jennifer Connelly", "Jon Hamm", "Glen Powell", "Ed Harris"], ["Action", "Drama"]],
+      ["2026-05-16", "The Double Life of Véronique", 1991, 4.0, false, 98, ["Krzysztof Kieślowski"], ["Irène Jacob", "Halina Gryglaszewska", "Aleksander Bardini"], ["Drama", "Romance", "Mystery"]],
+      ["2026-05-21", "Siti", 2014, 4.5, false, 88, ["Eddie Cahyono"], ["Sekar Sari", "Bintang Timur Widodo", "Titi Dibyo"], ["Drama"]],
+      ["2026-05-23", "Simon of the Desert", 1965, 4.0, false, 45, ["Luis Buñuel"], ["Claudio Brook", "Silvia Pinal", "Enrique Álvarez Félix"], ["Comedy", "Drama"]],
+      ["2026-05-24", "Send Help", 2026, 3.5, false, 113, ["Sam Raimi"], ["Rachel McAdams", "Dylan O'Brien", "Edyll Ismail", "Dennis Haysbert"], ["Horror", "Thriller", "Comedy"]],
+      ["2026-05-25", "The Lego Batman Movie", 2017, 4.0, false, 104, ["Chris McKay"], ["Will Arnett", "Zach Galifianakis", "Michael Cera", "Rosario Dawson", "Ralph Fiennes"], ["Animation", "Action", "Comedy", "Family"]],
+      ["2026-05-27", "Spider-Man: Across the Spider-Verse", 2023, 5.0, true, 140, ["Joaquim Dos Santos", "Kemp Powers", "Justin K. Thompson"], ["Shameik Moore", "Hailee Steinfeld", "Brian Tyree Henry", "Oscar Isaac"], ["Animation", "Action", "Adventure", "Science Fiction"]],
+      ["2026-06-04", "Booksmart", 2019, 4.0, true, 102, ["Olivia Wilde"], ["Kaitlyn Dever", "Beanie Feldstein", "Jessica Williams", "Lisa Kudrow", "Molly Gordon", "Jason Sudeikis"], ["Comedy"]],
+      ["2026-06-05", "Persepolis", 2007, null, false, 96, ["Marjane Satrapi", "Vincent Paronnaud"], ["Chiara Mastroianni", "Catherine Deneuve", "Danielle Darrieux"], ["Animation", "Drama"]],
+      ["2026-06-06", "Porco Rosso", 1992, 4.0, false, 94, ["Hayao Miyazaki"], ["Shuichiro Moriyama", "Tokiko Kato", "Akemi Okamura"], ["Animation", "Adventure", "Comedy", "Fantasy"]],
+      ["2026-06-08", "Landscape in the Mist", 1988, 4.0, false, 127, ["Theo Angelopoulos"], ["Michalis Zeke", "Tania Palaiologou", "Stratos Tzortzoglou"], ["Drama"]],
+      ["2026-06-20", "Backrooms", 2026, 3.5, false, 110, ["Kane Parsons"], ["Chiwetel Ejiofor", "Renate Reinsve", "Mark Duplass", "Finn Bennett"], ["Science Fiction", "Horror", "Mystery"]],
+      ["2026-06-29", "The Farewell", 2019, 4.0, false, 100, ["Lulu Wang"], ["Awkwafina", "Tzi Ma", "Diana Lin", "Zhao Shu-zhen"], ["Comedy", "Drama"]],
+      ["2026-06-29", "Obsession", 2025, 4.5, false, 109, ["Curry Barker"], ["Michael Johnston", "Inde Navarrette", "Cooper Tomlinson"], ["Horror"]],
+      ["2026-07-01", "El Sur", 1983, 4.5, false, 95, ["Víctor Erice"], ["Omero Antonutti", "Sonsoles Aranguren", "Icíar Bollaín"], ["Drama"]],
+      ["2026-07-04", "Good One", 2024, 3.5, false, 89, ["India Donaldson"], ["Lily Collias", "James Le Gros", "Danny McCarthy"], ["Drama"]],
+      ["2026-07-05", "Cure", 1997, 4.0, false, 111, ["Kiyoshi Kurosawa"], ["Kōji Yakusho", "Masato Hagiwara", "Tsuyoshi Ujiki"], ["Crime", "Horror", "Mystery", "Thriller"]],
+      ["2026-07-05", "Bound", 1996, 4.0, false, 109, ["Lana Wachowski", "Lilly Wachowski"], ["Jennifer Tilly", "Gina Gershon", "Joe Pantoliano", "Christopher Meloni"], ["Crime", "Thriller", "Drama", "Romance"]],
+      ["2026-07-11", "Caché", 2005, 3.5, false, 117, ["Michael Haneke"], ["Daniel Auteuil", "Juliette Binoche", "Maurice Bénichou"], ["Mystery", "Drama", "Thriller"]],
+      ["2026-07-15", "Happy as Lazzaro", 2018, 4.0, false, 128, ["Alice Rohrwacher"], ["Adriano Tardiolo", "Alba Rohrwacher", "Sergi López"], ["Drama", "Fantasy"]],
+      ["2026-07-16", "Rosetta", 1999, 3.5, false, 95, ["Jean-Pierre Dardenne", "Luc Dardenne"], ["Émilie Dequenne", "Fabrizio Rongione", "Olivier Gourmet"], ["Drama"]],
+      ["2026-07-17", "The Odyssey", 2026, 4.5, false, 173, ["Christopher Nolan"], ["Matt Damon", "Tom Holland", "Anne Hathaway", "Robert Pattinson", "Lupita Nyong'o", "Zendaya", "Charlize Theron"], ["Action", "Adventure", "Fantasy", "Drama"]],
+      ["2026-07-18", "Father Mother Sister Brother", 2025, 2.5, false, 110, ["Jim Jarmusch"], ["Cate Blanchett", "Vicky Krieps", "Adam Driver", "Tom Waits", "Charlotte Rampling"], ["Comedy", "Drama"]],
+      ["2026-07-19", "Lawrence of Arabia", 1962, 5.0, false, 228, ["David Lean"], ["Peter O'Toole", "Alec Guinness", "Anthony Quinn", "Omar Sharif"], ["Adventure", "Drama", "History", "War"]],
+      ["2026-07-22", "Cosmos", 2014, 5.0, true, 557, ["Brannon Braga", "Bill Pope"], ["Neil deGrasse Tyson"], ["Documentary"]],
+      ["2026-07-23", "Blue Heron", 2025, 5.0, false, 91, ["Sophy Romvari"], ["Eylul Guven", "Amy Zimmer", "Ádám Tompa"], ["Drama"]],
+      ["2026-07-24", "Disclosure Day", 2026, 2.0, false, 145, ["Steven Spielberg"], ["Emily Blunt", "Josh O'Connor", "Colin Firth", "Colman Domingo"], ["Science Fiction", "Thriller"]],
+      ["2026-07-26", "Good Time", 2017, 4.0, false, 101, ["Josh Safdie", "Benny Safdie"], ["Robert Pattinson", "Benny Safdie", "Jennifer Jason Leigh", "Barkhad Abdi"], ["Crime", "Drama", "Thriller"]],
+      ["2026-07-26", "The Love That Remains", 2025, 3.5, false, 109, ["Hlynur Pálmason"], ["Saga Garðarsdóttir", "Sverrir Gudnason", "Ída Mekkín Hlynsdóttir"], ["Drama", "Comedy"]],
+      ["2026-07-26", "Charade", 1963, 4.0, false, 113, ["Stanley Donen"], ["Cary Grant", "Audrey Hepburn", "Walter Matthau", "James Coburn"], ["Comedy", "Mystery", "Romance", "Thriller"]],
+      ["2026-07-28", "Erupcja", 2025, 3.0, false, 71, ["Pete Ohs"], ["Charli XCX", "Lena Góra", "Jeremy O. Harris", "Agata Trzebuchowska"], ["Drama", "Romance"]],
+      ["2026-07-31", "Notes on a Scandal", 2006, 4.0, false, 92, ["Richard Eyre"], ["Judi Dench", "Cate Blanchett", "Bill Nighy"], ["Drama", "Thriller"]],
+      ["2026-08-03", "The Odyssey", 2026, 4.5, true, 173, ["Christopher Nolan"], ["Matt Damon", "Tom Holland", "Anne Hathaway", "Robert Pattinson", "Lupita Nyong'o", "Zendaya", "Charlize Theron"], ["Action", "Adventure", "Fantasy", "Drama"]],
+      ["2026-08-10", "The Invite", 2026, 4.5, false, 107, ["Olivia Wilde"], ["Seth Rogen", "Olivia Wilde", "Penélope Cruz", "Edward Norton"], ["Comedy", "Drama"]],
+      ["2026-08-11", "The Others", 2001, 4.5, false, 104, ["Alejandro Amenábar"], ["Nicole Kidman", "Fionnula Flanagan", "Christopher Eccleston"], ["Horror", "Mystery", "Thriller"]],
+      ["2026-08-15", "Lady Bird", 2017, 5.0, true, 94, ["Greta Gerwig"], ["Saoirse Ronan", "Laurie Metcalf", "Tracy Letts", "Lucas Hedges", "Timothée Chalamet", "Beanie Feldstein"], ["Drama", "Comedy"]],
+      ["2026-08-16", "Sorry to Bother You", 2018, 3.0, false, 112, ["Boots Riley"], ["LaKeith Stanfield", "Tessa Thompson", "Jermaine Fowler", "Steven Yeun"], ["Fantasy", "Science Fiction", "Comedy"]],
+      ["2026-08-17", "Crash", 1996, 4.0, false, 100, ["David Cronenberg"], ["James Spader", "Holly Hunter", "Elias Koteas", "Rosanna Arquette"], ["Drama", "Thriller"]],
+      ["2026-08-25", "Oki's Movie", 2010, 3.0, false, 80, ["Hong Sang-soo"], ["Lee Sun-kyun", "Jung Yu-mi", "Moon Sung-keun"], ["Drama", "Romance"]],
+      ["2026-08-27", "The Penguin", 2024, null, true, 450, ["Craig Zobel"], ["Colin Farrell", "Cristin Milioti", "Rhenzy Feliz", "Deirdre O'Connell"], ["Crime", "Drama"]],
+      ["2026-08-31", "Carol", 2015, 3.5, false, 118, ["Todd Haynes"], ["Cate Blanchett", "Rooney Mara", "Sarah Paulson", "Kyle Chandler"], ["Romance", "Drama"]],
+      ["2026-08-31", "Chef", 2014, 4.0, true, 114, ["Jon Favreau"], ["Jon Favreau", "Sofía Vergara", "John Leguizamo", "Scarlett Johansson", "Robert Downey Jr."], ["Comedy", "Drama"]],
+      ["2026-08-31", "Hellbender", 2021, null, false, 86, ["John Adams", "Zelda Adams", "Toby Poser"], ["Zelda Adams", "Toby Poser", "Lulu Adams", "John Adams"], ["Horror", "Fantasy"]],
+      ["2026-09-04", "The Mummy", 1999, 3.5, false, 124, ["Stephen Sommers"], ["Brendan Fraser", "Rachel Weisz", "John Hannah", "Arnold Vosloo"], ["Adventure", "Action", "Fantasy"]],
+      ["2026-09-06", "That Man from Rio", 1964, 4.5, false, 112, ["Philippe de Broca"], ["Jean-Paul Belmondo", "Françoise Dorléac", "Jean Servais"], ["Action", "Adventure", "Comedy"]],
+      ["2026-09-09", "Hope", 2026, 2.5, false, 156, ["Na Hong-jin"], ["Hwang Jung-min", "Zo In-sung", "Jung Ho-yeon", "Taylor Russell", "Alicia Vikander", "Michael Fassbender"], ["Science Fiction", "Horror", "Action"]],
+      ["2026-09-10", "Coyote vs. Acme", 2026, 4.0, false, 103, ["Dave Green"], ["Will Forte", "Lana Condor", "John Cena", "Luis Guzmán"], ["Comedy", "Animation", "Family", "Adventure"]],
+      ["2026-09-12", "Godzilla Minus One", 2023, 4.5, false, 125, ["Takashi Yamazaki"], ["Ryunosuke Kamiki", "Minami Hamabe", "Yuki Yamada"], ["Science Fiction", "Horror", "Action", "Drama"]],
+      ["2026-09-21", "Splitsville", 2025, 3.5, false, 104, ["Michael Angelo Covino"], ["Dakota Johnson", "Adria Arjona", "Michael Angelo Covino", "Kyle Marvin"], ["Comedy", "Romance"]],
+      ["2026-09-26", "Am I OK?", 2022, 3.0, false, 86, ["Tig Notaro", "Stephanie Allynne"], ["Dakota Johnson", "Sonoya Mizuno", "Jermaine Fowler", "Molly Gordon"], ["Comedy", "Drama", "Romance"]],
+      ["2026-09-30", "The Act of Killing", 2012, null, false, 117, ["Joshua Oppenheimer"], ["Anwar Congo", "Adi Zulkadry", "Herman Koto"], ["Documentary"]],
+      ["2026-10-01", "The Interpreter", 2005, 3.0, false, 128, ["Sydney Pollack"], ["Nicole Kidman", "Sean Penn", "Catherine Keener"], ["Crime", "Thriller", "Mystery"]],
+      ["2026-10-12", "Four Seasons in Java", 2026, 3.5, false, 137, ["Kamila Andini"], ["Putri Marino", "Arya Saloka", "Christine Hakim"], ["Drama", "Thriller"]],
+      ["2026-10-12", "Mārama", 2025, 3.5, false, 89, ["Taratoa Stappard"], ["Ariāna Osborne", "Toby Stephens", "Umi Myers"], ["Horror", "Drama", "Mystery"]],
+      ["2026-10-13", "Spider-Man: Brand New Day", 2026, 4.0, false, 145, ["Destin Daniel Cretton"], ["Tom Holland", "Zendaya", "Sadie Sink", "Jon Bernthal", "Mark Ruffalo", "Tramell Tillman"], ["Action", "Adventure", "Science Fiction"]],
+      ["2026-10-24", "Bad Apples", 2025, 4.5, false, 101, ["Jonatan Etzler"], ["Saoirse Ronan", "Eddie Waller", "Jacob Anderson"], ["Comedy", "Thriller"]],
+      ["2026-10-28", "Sense and Sensibility", 2026, 4.0, false, 132, ["Georgia Oakley"], ["Daisy Edgar-Jones", "Esmé Creed-Miles", "Caitríona Balfe", "Herbert Nordrum", "George MacKay"], ["Drama", "Romance"]],
+      ["2026-11-03", "Resident Evil", 2026, 3.5, false, 94, ["Zach Cregger"], ["Austin Abrams", "Zach Cherry", "Kali Reis", "Paul Walter Hauser"], ["Horror", "Action"]],
+      ["2026-11-07", "Your Mother Your Mother Your Mother", 2026, 3.5, false, 112, ["Bassam Tariq"], ["Mahershala Ali", "John Cho", "Giancarlo Esposito", "Tramell Tillman"], ["Action", "Thriller", "Drama"]],
+      ["2026-11-08", "Torment", 1994, 4.0, false, 105, ["Claude Chabrol"], ["Emmanuelle Béart", "François Cluzet", "André Wilms"], ["Drama", "Thriller", "Crime"]],
+      ["2026-11-10", "Three Colours: Blue", 1993, 4.0, false, 98, ["Krzysztof Kieślowski"], ["Juliette Binoche", "Benoît Régent", "Florence Pernel"], ["Drama"]],
+      ["2026-11-12", "Three Colours: White", 1994, 4.0, false, 92, ["Krzysztof Kieślowski"], ["Zbigniew Zamachowski", "Julie Delpy", "Janusz Gajos"], ["Comedy", "Drama", "Mystery"]],
+      ["2026-11-13", "Three Colours: Red", 1994, 4.0, false, 99, ["Krzysztof Kieślowski"], ["Irène Jacob", "Jean-Louis Trintignant", "Frédérique Feder"], ["Drama", "Mystery", "Romance"]],
+      ["2026-11-14", "The Worst Person in the World", 2021, 5.0, true, 128, ["Joachim Trier"], ["Renate Reinsve", "Anders Danielsen Lie", "Herbert Nordrum"], ["Drama", "Romance", "Comedy"]],
+      ["2026-11-15", "Reprise", 2006, 3.5, false, 105, ["Joachim Trier"], ["Anders Danielsen Lie", "Espen Klouman Høiner", "Viktoria Winge"], ["Drama"]],
+      ["2026-11-16", "A Short Film About Killing", 1988, 4.0, false, 84, ["Krzysztof Kieślowski"], ["Mirosław Baka", "Krzysztof Globisz", "Jan Tesarz"], ["Crime", "Drama"]],
+      ["2026-11-16", "Au Revoir les Enfants", 1987, 4.0, false, 104, ["Louis Malle"], ["Gaspard Manesse", "Raphaël Fejtö", "Francine Racette"], ["Drama", "War"]],
+      ["2026-11-17", "Arsenic and Old Lace", 1944, 4.5, false, 118, ["Frank Capra"], ["Cary Grant", "Priscilla Lane", "Raymond Massey", "Peter Lorre"], ["Comedy", "Crime", "Thriller"]],
+      ["2026-11-18", "Twilight", 2008, 3.0, false, 122, ["Catherine Hardwicke"], ["Kristen Stewart", "Robert Pattinson", "Billy Burke", "Taylor Lautner"], ["Adventure", "Fantasy", "Drama", "Romance"]],
+      ["2026-11-20", "Sicario", 2015, 5.0, true, 121, ["Denis Villeneuve"], ["Emily Blunt", "Benicio del Toro", "Josh Brolin", "Jon Bernthal", "Daniel Kaluuya"], ["Action", "Crime", "Thriller"]],
+      ["2026-11-20", "La Cérémonie", 1995, 4.5, false, 112, ["Claude Chabrol"], ["Isabelle Huppert", "Sandrine Bonnaire", "Jacqueline Bisset", "Jean-Pierre Cassel"], ["Crime", "Drama", "Thriller"]],
+      ["2026-11-28", "Fjord", 2026, 4.0, false, 146, ["Cristian Mungiu"], ["Sebastian Stan", "Renate Reinsve", "Lisa Loven Kongsli"], ["Drama", "Thriller"]],
+      ["2026-12-04", "Possible Love", 2026, 4.0, false, 164, ["Lee Chang-dong"], ["Jeon Do-yeon", "Sul Kyung-gu", "Zo In-sung", "Cho Yeo-jeong"], ["Drama"]],
+      ["2026-12-05", "sex, lies, and videotape", 1989, 3.5, false, 100, ["Steven Soderbergh"], ["James Spader", "Andie MacDowell", "Peter Gallagher", "Laura San Giacomo"], ["Drama"]],
+      ["2026-12-06", "Decalogue I", 1989, null, false, 53, ["Krzysztof Kieślowski"], ["Henryk Baranowski", "Wojciech Klata", "Maja Komorowska"], ["Drama"]],
+      ["2026-12-06", "Decalogue II", 1989, null, false, 57, ["Krzysztof Kieślowski"], ["Krystyna Janda", "Aleksander Bardini", "Olgierd Łukaszewicz"], ["Drama"]]
+    ];
+
+    // Helper: format stars
+    function formatStars(r) {
+      if (r === null || r === undefined) return "Unrated";
+      const full = Math.floor(r);
+      const half = r % 1 >= 0.5;
+      return "★".repeat(full) + (half ? "½" : "");
+    }
+
+    function formatDateNice(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    }
+
+    // 1. Compute Core Stats dynamically from DIARY_2026
+    const totalWatches = DIARY_2026.length;
+    const uniqueTitles = new Set(DIARY_2026.map(d => `${d[1]} (${d[2]})`)).size;
+    const rewatches = DIARY_2026.filter(d => d[4]).length;
+    const totalMinutes = DIARY_2026.reduce((sum, d) => sum + d[5], 0);
+    const totalHours = Math.round(totalMinutes / 60);
+
+    const watches2026 = DIARY_2026.filter(d => d[2] === 2026);
+    const unique2026Films = new Set(watches2026.map(d => d[1])).size;
+
+    const ratedEntries = DIARY_2026.filter(d => d[3] !== null);
+    const avgRating = ratedEntries.reduce((s, d) => s + d[3], 0) / ratedEntries.length;
+
+    document.getElementById("stat-total-watches").textContent = totalWatches;
+    document.getElementById("stat-unique-rewatches").textContent = `${uniqueTitles} unique · ${rewatches} rewatches`;
+    document.getElementById("stat-total-hours").textContent = `${totalHours} hrs`;
+    document.getElementById("stat-total-mins").textContent = `${totalMinutes.toLocaleString()} minutes`;
+    document.getElementById("stat-2026-releases").textContent = unique2026Films;
+    document.getElementById("stat-2026-watches").textContent = `${watches2026.length} watches incl. 1 rewatch`;
+    document.getElementById("stat-avg-rating").textContent = `${avgRating.toFixed(2)}★`;
+    document.getElementById("stat-rated-count").textContent = `Across ${ratedEntries.length} rated watches`;
+
+    // 2. First & Last Watch
+    const firstWatch = DIARY_2026[0];
+    const lastWatch = DIARY_2026[DIARY_2026.length - 1];
+    const milestonesEl = document.getElementById("milestones-grid");
+    [
+      { label: "First Watch of 2026", cls: "first", entry: firstWatch, tmdbQueries: [{ title: firstWatch[1], year: firstWatch[2], type: "movie" }] },
+      { label: "Last Watch of 2026", cls: "last", entry: lastWatch, tmdbQueries: [{ title: "Dekalog, Two", year: 1989, type: "movie" }, { title: "Dekalog", year: 1989, type: "tv" }] }
+    ].forEach((m, idx) => {
+      const [date, title, year, rating, , runtime, dirs] = m.entry;
+      const card = document.createElement("div");
+      card.className = `milestone-card ${m.cls}`;
+      card.innerHTML = `
+        <div class="poster-frame" data-tmdb-target="milestone-${idx}">
+          <span>${title}</span>
+        </div>
+        <div>
+          <span class="milestone-badge">${m.label}</span>
+          <h3 class="milestone-title">${title} <span class="milestone-year">(${year})</span></h3>
+          <div class="milestone-date">Watched <strong>${formatDateNice(date)}</strong> · Dir. ${dirs.join(", ")} · ${runtime}m</div>
+          <div class="star-rating ${rating === null ? "unrated" : ""}">
+            ${rating !== null ? `${formatStars(rating)} (${rating.toFixed(1)}/5)` : "Logged (Unrated)"}
+          </div>
+        </div>
+      `;
+      milestonesEl.appendChild(card);
+    });
+
+    // 3. Top 4 Highest-Rated 2026 Releases
+    // Deduplicate 2026 releases keeping highest rating
+    const map2026 = new Map();
+    watches2026.forEach(entry => {
+      const title = entry[1];
+      const existing = map2026.get(title);
+      if (!existing) {
+        map2026.set(title, { title, year: entry[2], rating: entry[3], dirs: entry[6], watches: 1 });
+      } else {
+        existing.watches += 1;
+        if ((entry[3] || 0) > (existing.rating || 0)) existing.rating = entry[3];
+      }
+    });
+    const sorted2026 = Array.from(map2026.values())
+      .filter(f => f.rating !== null)
+      .sort((a, b) => b.rating - a.rating || b.watches - a.watches);
+
+    const top4Films = sorted2026.slice(0, 4);
+    const other4Stars = sorted2026.slice(4).filter(f => f.rating === 4.0);
+    const top4Grid = document.getElementById("top4-2026-grid");
+    top4Films.forEach((f, i) => {
+      const el = document.createElement("article");
+      el.className = "movie-card";
+      el.innerHTML = `
+        <div class="movie-poster-lg" data-tmdb-target="top2026-${i}">
+          <span class="rank-pill">#${i + 1}</span>
+          <span>${f.title}</span>
+        </div>
+        <div class="movie-info">
+          <div>
+            <div class="movie-name">${f.title}</div>
+            <div class="movie-dir">Dir. ${f.dirs.join(", ")}</div>
+          </div>
+          <div class="movie-foot">
+            <span class="star-rating">${formatStars(f.rating)}</span>
+            <span style="color: var(--text-muted); font-weight: 700;">${f.rating.toFixed(1)}★</span>
+          </div>
+        </div>
+      `;
+      top4Grid.appendChild(el);
+    });
+    document.getElementById("top4-tie-note").innerHTML = `
+      <strong>Also tied at 4.0★ (2026 releases):</strong>
+      ${other4Stars.map(f => `${f.title} (${f.dirs[0]})`).join(" · ")}
+    `;
+
+    // 4. Most Watched Directors & Actors
+    function tallyPeople(index) {
+      const counts = new Map();
+      DIARY_2026.forEach(entry => {
+        const title = entry[1];
+        const rating = entry[3];
+        entry[index].forEach(name => {
+          if (!counts.has(name)) counts.set(name, { name, watches: 0, films: [], ratings: [] });
+          const obj = counts.get(name);
+          obj.watches += 1;
+          obj.films.push(title);
+          if (rating !== null) obj.ratings.push(rating);
+        });
+      });
+      return Array.from(counts.values()).sort((a, b) => {
+        if (b.watches !== a.watches) return b.watches - a.watches;
+        const uniqA = new Set(a.films).size;
+        const uniqB = new Set(b.films).size;
+        if (uniqB !== uniqA) return uniqB - uniqA;
+        const avgA = a.ratings.length ? a.ratings.reduce((s, x) => s + x, 0) / a.ratings.length : 0;
+        const avgB = b.ratings.length ? b.ratings.reduce((s, x) => s + x, 0) / b.ratings.length : 0;
+        return avgB - avgA;
+      });
+    }
+
+    const directorsRanked = tallyPeople(6);
+    const actorsRanked = tallyPeople(7);
+
+    function renderPeopleGrid(containerId, list, prefix) {
+      const container = document.getElementById(containerId);
+      list.slice(0, 4).forEach((p, idx) => {
+        const initials = p.name.split(" ").map(w => w[0]).slice(0, 2).join("");
+        const uniqueFilms = Array.from(new Set(p.films));
+        const filmSummary = uniqueFilms.slice(0, 2).join(", ") + (uniqueFilms.length > 2 ? ` +${uniqueFilms.length - 2} more` : "");
+        const card = document.createElement("div");
+        card.className = "person-card";
+        card.innerHTML = `
+          <div class="avatar-frame" data-tmdb-person="${prefix}-${idx}">
+            <span>${initials}</span>
+          </div>
+          <div class="person-name">${p.name}</div>
+          <div class="person-count">${p.watches} ${p.watches === 1 ? "watch" : "watches"}</div>
+          <div class="person-films">${filmSummary}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderPeopleGrid("top-directors-grid", directorsRanked, "dir");
+    renderPeopleGrid("top-actors-grid", actorsRanked, "act");
+
+    const otherDirs2 = directorsRanked.slice(4).filter(d => d.watches === 2).map(d => d.name);
+    document.getElementById("directors-tie-note").innerHTML = `
+      <strong>Also at 2 watches:</strong> ${otherDirs2.join(", ")}
+    `;
+    const otherActors3Plus = actorsRanked.slice(4).filter(a => a.watches >= 3).map(a => `${a.name} (${a.watches})`);
+    document.getElementById("actors-tie-note").innerHTML = `
+      <strong>Other frequent faces (3–4 watches):</strong> ${otherActors3Plus.join(", ")}
+    `;
+
+    // 5. Genres & Themes
+    const genreCounts = new Map();
+    DIARY_2026.forEach(entry => {
+      entry[8].forEach(g => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
+    });
+    const sortedGenres = Array.from(genreCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const maxGenre = sortedGenres[0][1];
+    const genresBars = document.getElementById("genres-bars");
+    sortedGenres.forEach(([g, count]) => {
+      const pct = Math.round((count / maxGenre) * 100);
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = `
+        <span class="bar-label">${g}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span class="bar-val">${count}</span>
+      `;
+      genresBars.appendChild(row);
+    });
+
+    const themes = [
+      "Moral & Existential Dilemmas",
+      "Psychological Character Studies",
+      "Grief, Memory & Family Bonds",
+      "Uncanny & Elevated Horror",
+      "Obsession & Ambition"
+    ];
+    const chipsEl = document.getElementById("theme-chips");
+    themes.forEach(t => {
+      const span = document.createElement("span");
+      span.className = "theme-chip";
+      span.textContent = t;
+      chipsEl.appendChild(span);
+    });
+
+    // 6. Rating Distribution Histogram
+    const buckets = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+    const ratingMap = Object.fromEntries(buckets.map(b => [b, 0]));
+    ratedEntries.forEach(e => { ratingMap[e[3]] = (ratingMap[e[3]] || 0) + 1; });
+    const maxRatingCount = Math.max(...Object.values(ratingMap));
+    const histEl = document.getElementById("rating-histogram");
+
+    buckets.forEach(b => {
+      const count = ratingMap[b];
+      const pct = maxRatingCount ? Math.round((count / maxRatingCount) * 100) : 0;
+      const isPeak = count === maxRatingCount;
+      const col = document.createElement("div");
+      col.className = "hist-col";
+      col.innerHTML = `
+        <div class="hist-count">${count > 0 ? count : ""}</div>
+        <div class="hist-bar-wrap">
+          <div class="hist-bar ${count > 0 ? (isPeak ? "peak" : "active") : ""}" style="height:${count > 0 ? Math.max(pct, 6) : 3}%"></div>
+        </div>
+        <div class="hist-label">${b % 1 === 0 ? `${b}★` : `${Math.floor(b) || ""}½`}</div>
+      `;
+      histEl.appendChild(col);
+    });
+
+    const fourPlusCount = ratedEntries.filter(e => e[3] >= 4.0).length;
+    const fourPlusPct = Math.round((fourPlusCount / ratedEntries.length) * 100);
+    document.getElementById("rating-dist-badge").textContent = `${ratedEntries.length} Rated`;
+    document.getElementById("rating-summary-row").innerHTML = `
+      <span>Mode: <strong style="color:var(--lb-green)">4.0★ (${ratingMap[4.0]} films)</strong></span>
+      <span>4.0★ or higher: <strong style="color:var(--text-primary)">${fourPlusPct}% (${fourPlusCount} watches)</strong></span>
+    `;
+
+    // 7. Monthly Viewing Pace & Weekday Distribution
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthCounts = new Array(12).fill(0);
+    const weekdayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const weekdayFullNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const weekdayCounts = new Array(7).fill(0);
+    const dateCounts = new Map();
+
+    DIARY_2026.forEach(e => {
+      const [y, m, d] = e[0].split("-").map(Number);
+      monthCounts[m - 1] += 1;
+      const dayIdx = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; // Mon=0..Sun=6
+      weekdayCounts[dayIdx] += 1;
+      dateCounts.set(e[0], (dateCounts.get(e[0]) || 0) + 1);
+    });
+
+    const maxMonth = Math.max(...monthCounts);
+    const peakMonths = monthCounts.map((c, i) => c === maxMonth ? monthNames[i] : null).filter(Boolean);
+    const monthlyChart = document.getElementById("monthly-chart");
+    monthCounts.forEach((c, i) => {
+      const pct = Math.round((c / maxMonth) * 100);
+      const col = document.createElement("div");
+      col.className = "month-col";
+      col.innerHTML = `
+        <div class="hist-count">${c}</div>
+        <div class="hist-bar-wrap">
+          <div class="month-bar ${c === maxMonth ? "peak" : ""}" style="height:${Math.max(pct, 8)}%"></div>
+        </div>
+        <div class="hist-label">${monthNames[i]}</div>
+      `;
+      monthlyChart.appendChild(col);
+    });
+    document.getElementById("peak-month-badge").textContent = `Peak: ${peakMonths.join(" & ")} (${maxMonth})`;
+    document.getElementById("monthly-callout").innerHTML = `
+      <strong>${peakMonths.join(" & ")}</strong> led the year with <strong>${maxMonth} watches each</strong>, averaging <strong>${(totalWatches / 11.2).toFixed(1)} watches/month</strong> through Dec 6.
+    `;
+
+    const maxWeekday = Math.max(...weekdayCounts);
+    const peakDayIdx = weekdayCounts.indexOf(maxWeekday);
+    const weekdayChart = document.getElementById("weekday-chart");
+    weekdayCounts.forEach((c, i) => {
+      const pct = Math.round((c / maxWeekday) * 100);
+      const col = document.createElement("div");
+      col.className = "month-col";
+      col.innerHTML = `
+        <div class="hist-count">${c}</div>
+        <div class="hist-bar-wrap">
+          <div class="weekday-bar ${c === maxWeekday ? "peak" : ""}" style="height:${Math.max(pct, 10)}%"></div>
+        </div>
+        <div class="hist-label">${weekdayNames[i]}</div>
+      `;
+      weekdayChart.appendChild(col);
+    });
+    const marathonDates = Array.from(dateCounts.entries()).filter(([, c]) => c >= 3).map(([dt]) => formatDateNice(dt));
+    document.getElementById("peak-day-badge").textContent = `#1: ${weekdayFullNames[peakDayIdx]} (${maxWeekday})`;
+    document.getElementById("pace-meta").textContent = `Most watched day: ${weekdayFullNames[peakDayIdx]} (${maxWeekday} watches)`;
+    document.getElementById("weekday-callout").innerHTML = `
+      <strong>${weekdayFullNames[peakDayIdx]}</strong> was your top screening day (<strong>${maxWeekday} watches</strong>), just ahead of Monday (${weekdayCounts[0]}). Biggest single-day marathons (3 films): <strong>${marathonDates.join(", ")}</strong>.
+    `;
+
+    // 8. Eras Watched
+    const decadeMap = new Map();
+    DIARY_2026.forEach(e => {
+      const dec = Math.floor(e[2] / 10) * 10;
+      decadeMap.set(dec, (decadeMap.get(dec) || 0) + 1);
+    });
+    const decadesSorted = Array.from(decadeMap.entries()).sort((a, b) => a[0] - b[0]);
+    const maxDecadeCount = Math.max(...decadesSorted.map(d => d[1]));
+    const erasGrid = document.getElementById("eras-grid");
+
+    decadesSorted.forEach(([dec, count]) => {
+      const pctOfMax = Math.round((count / maxDecadeCount) * 100);
+      const share = Math.round((count / totalWatches) * 100);
+      const isTop = count === maxDecadeCount;
+      const isNotable = count >= 10 && !isTop;
+      const col = document.createElement("div");
+      col.className = "era-col";
+      col.innerHTML = `
+        <div class="hist-count">${count}</div>
+        <div class="hist-bar-wrap">
+          <div class="era-bar ${isTop ? "top-era" : isNotable ? "notable" : ""}" style="height:${Math.max(pctOfMax, 6)}%"></div>
+        </div>
+        <div class="era-label">${dec}s</div>
+        <div class="era-pct">${share}%</div>
+      `;
+      erasGrid.appendChild(col);
+    });
+
+    const topEras = [...decadesSorted].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    document.getElementById("eras-meta").textContent = `Spanning ${decadesSorted[0][0]}s to ${decadesSorted[decadesSorted.length - 1][0]}s`;
+    document.getElementById("top-era-badge").textContent = `#1 Era: ${topEras[0][0]}s (${topEras[0][1]} watches)`;
+    document.getElementById("eras-callout").innerHTML = `
+      Your top three eras were the <strong>${topEras[0][0]}s (${topEras[0][1]} watches)</strong>, <strong>${topEras[1][0]}s (${topEras[1][1]} watches)</strong>, and <strong>${topEras[2][0]}s (${topEras[2][1]} watches)</strong> — reaching all the way back to 1939's <em>Wuthering Heights</em> and 1944's <em>Arsenic and Old Lace</em>.
+    `;
+
+    // 9. TMDB Image Fetcher
+    async function tmdbFetchJson(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function findMoviePoster(title, year, type = "movie") {
+      const endpoint = type === "tv" ? "search/tv" : "search/movie";
+      const yearParam = type === "tv" ? "first_air_date_year" : "year";
+      // Try with year first
+      let data = await tmdbFetchJson(
+        `https://api.themoviedb.org/3/${endpoint}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}&${yearParam}=${year}`
+      );
+      let results = data?.results || [];
+      if (!results.length) {
+        // Fallback without year constraint
+        data = await tmdbFetchJson(
+          `https://api.themoviedb.org/3/${endpoint}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`
+        );
+        results = data?.results || [];
+      }
+      const match = results.find(r => r.poster_path) || results[0];
+      return match ? {
+        poster: match.poster_path ? `${TMDB_IMG}w500${match.poster_path}` : null,
+        backdrop: match.backdrop_path ? `${TMDB_IMG}w1280${match.backdrop_path}` : null
+      } : null;
+    }
+
+    async function findPersonImage(name) {
+      const data = await tmdbFetchJson(
+        `https://api.themoviedb.org/3/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(name)}`
+      );
+      const results = data?.results || [];
+      const match = results.find(r => r.profile_path);
+      return match ? `${TMDB_IMG}w300${match.profile_path}` : null;
+    }
+
+    function mountImage(selector, src, alt) {
+      if (!src) return;
+      const host = document.querySelector(selector);
+      if (!host) return;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+      img.onload = () => img.classList.add("loaded");
+      host.appendChild(img);
+    }
+
+    async function hydrateTMDBImages() {
+      // Milestones
+      const firstImg = await findMoviePoster(firstWatch[1], firstWatch[2], "movie");
+      if (firstImg?.poster) mountImage('[data-tmdb-target="milestone-0"]', firstImg.poster, firstWatch[1]);
+
+      // Decalogue II / Dekalog fallback chain
+      let lastImg = await findMoviePoster("Dekalog, Two", 1989, "movie");
+      if (!lastImg?.poster) lastImg = await findMoviePoster("Dekalog", 1989, "tv");
+      if (lastImg?.poster) mountImage('[data-tmdb-target="milestone-1"]', lastImg.poster, lastWatch[1]);
+
+      // Top 4 2026 releases + hero backdrop from #1 film
+      top4Films.forEach(async (f, idx) => {
+        const res = await findMoviePoster(f.title, f.year, "movie");
+        if (res?.poster) {
+          mountImage(`[data-tmdb-target="top2026-${idx}"]`, res.poster, f.title);
+        }
+        if (idx === 0 && res?.backdrop) {
+          const heroBg = document.getElementById("hero-backdrop");
+          heroBg.style.backgroundImage = `url("${res.backdrop}")`;
+        }
+      });
+
+      // Fallback hero backdrop from No Other Choice if #1 doesn't have one
+      if (firstImg?.backdrop) {
+        setTimeout(() => {
+          const heroBg = document.getElementById("hero-backdrop");
+          if (!heroBg.style.backgroundImage) {
+            heroBg.style.backgroundImage = `url("${firstImg.backdrop}")`;
+          }
+        }, 1200);
+      }
+
+      // Top 4 Directors
+      directorsRanked.slice(0, 4).forEach(async (d, idx) => {
+        const src = await findPersonImage(d.name);
+        if (src) mountImage(`[data-tmdb-person="dir-${idx}"]`, src, d.name);
+      });
+
+      // Top 4 Actors
+      actorsRanked.slice(0, 4).forEach(async (a, idx) => {
+        const src = await findPersonImage(a.name);
+        if (src) mountImage(`[data-tmdb-person="act-${idx}"]`, src, a.name);
+      });
+    }
+
+    hydrateTMDBImages();
+  </script>
+</body>
+</html>
